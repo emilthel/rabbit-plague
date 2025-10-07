@@ -1,0 +1,123 @@
+[gd_scene load_steps=15 format=3 uid="uid://d2wg4l7xqfd75"]
+
+[ext_resource type="Script" path="res://Scenes/enemy.gd" id="1_ih2x3"]
+[ext_resource type="Texture2D" uid="uid://cytidcc5uxdux" path="res://Assets/Enemy/Walk.png" id="2_1fy84"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kjbn"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(0, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jqmc"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(62, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj6jc"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(124, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51tkx"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(186, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my8do"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(248, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bxpl"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(310, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1my5"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(372, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lajo2"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(434, 0, 62, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51tgv"]
+atlas = ExtResource("2_1fy84")
+region = Rect2(496, 0, 62, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1a5o0"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_7kjbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jqmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj6jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51tkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my8do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bxpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1my5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lajo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51tgv")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m3a56"]
+radius = 1.2
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6ppk4"]
+radius = 4.8
+height = 23.6
+
+[node name="Enemy" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_ih2x3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -16)
+sprite_frames = SubResource("SpriteFrames_1a5o0")
+animation = &"Walk"
+autoplay = "Walk"
+frame_progress = 0.588765
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.49012e-08, -9)
+shape = SubResource("CapsuleShape2D_m3a56")
+
+[node name="PlayerDetectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="PlayerDetectShape" type="CollisionShape2D" parent="PlayerDetectArea"]
+position = Vector2(0.2, -11.2)
+shape = SubResource("CapsuleShape2D_6ppk4")
+debug_color = Color(0.914263, 0.170505, 0.587679, 0.42)
+
+[node name="TurnCooldownTimer" type="Timer" parent="."]
+
+[node name="LeftRay" type="RayCast2D" parent="."]
+position = Vector2(-4.8, -0.4)
+target_position = Vector2(0, 11.2)
+
+[node name="RightRay" type="RayCast2D" parent="."]
+position = Vector2(4.8, -0.6)
+target_position = Vector2(-9.53674e-07, 11.6)
+
+[connection signal="area_entered" from="PlayerDetectArea" to="." method="_on_player_detect_area_area_entered"]
+[connection signal="body_entered" from="PlayerDetectArea" to="." method="_on_player_detect_area_body_entered"]
+[connection signal="timeout" from="TurnCooldownTimer" to="." method="_on_turn_cooldown_timer_timeout"]
